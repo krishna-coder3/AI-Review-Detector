@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<section class="page wide">
+  <h1 class="gradient-text">Admin panel</h1>
+  {% include "admin/nav.html" %}
+  <div class="grid-4 kpis">
+    <div class="feature"><h3>{{ stats.users }}</h3><p>Users ({{ stats.admins }} admin)</p></div>
+    <div class="feature"><h3>{{ stats.events }}</h3><p>Analyses run</p></div>
+    <div class="feature"><h3>{{ stats.images }}</h3><p>Images fingerprinted</p></div>
+    <div class="feature"><h3>{{ 'Loaded' if model_ready else 'Missing' }}</h3><p>ML model{% if metrics.test_accuracy %} · acc {{ '%.1f'|format(metrics.test_accuracy * 100) }}%{% endif %}</p></div>
+  </div>
+  {% include "_charts.html" %}
+  <div class="panel pad"><h3>Usage by tool</h3>
+    {% for k in by_kind %}<span class="chip">{{ k.kind }} · {{ k.n }}</span>{% else %}<p class="summary">No activity yet.</p>{% endfor %}</div>
+  <div class="panel pad"><h3>Recent activity</h3>
+    <div class="table-wrap"><table><thead><tr><th>#</th><th>User</th><th>Tool</th><th>Input</th><th>Result</th><th>Score</th><th>Time (UTC)</th></tr></thead><tbody>
+    {% for e in recent %}<tr><td>{{ e.id }}</td><td>{{ e.email or '-' }}</td><td>{{ e.kind }}</td><td>{{ e.summary }}</td><td>{{ e.verdict }}</td><td>{{ e.score }}</td><td>{{ e.created_at }}</td></tr>
+    {% else %}<tr><td colspan="7">No activity yet.</td></tr>{% endfor %}</tbody></table></div></div>
+</section>
+{% endblock %}
