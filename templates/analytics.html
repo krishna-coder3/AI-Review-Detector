@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block content %}
+<section class="page wide">
+  <h1 class="gradient-text">Analytics dashboard</h1>
+  <div class="grid-4 kpis">
+    <div class="feature"><h3>{{ kpis.total }}</h3><p>Total checks</p></div>
+    <div class="feature"><h3>{{ kpis.reviews }}</h3><p>Review analyses</p></div>
+    <div class="feature"><h3>{{ kpis.images }}</h3><p>Images checked</p></div>
+    <div class="feature"><h3>{{ kpis.avg_trust }}{% if kpis.avg_trust != '-' %}%{% endif %}</h3><p>Average trust score</p></div>
+  </div>
+  {% include "_charts.html" %}
+</section>
+{% endblock %}

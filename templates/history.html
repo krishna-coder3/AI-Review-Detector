@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+<section class="page wide">
+  <h1 class="gradient-text">Your history</h1>
+  <div class="tabs">
+    <a href="{{ url_for('history') }}" class="{{ 'active' if not kind }}">All</a>
+    {% for k in kinds %}<a href="{{ url_for('history', kind=k) }}" class="{{ 'active' if kind == k }}">{{ k|capitalize }}</a>{% endfor %}
+  </div>
+  <div class="panel pad"><div class="table-wrap"><table>
+    <thead><tr><th>#</th><th>Tool</th><th>Input</th><th>Result</th><th>Score</th><th>Time (UTC)</th><th></th></tr></thead>
+    <tbody>
+    {% for e in rows %}<tr><td>{{ e.id }}</td><td>{{ e.kind }}</td><td>{{ e.summary }}</td><td>{{ e.verdict }}</td><td>{{ e.score }}</td><td>{{ e.created_at }}</td>
+      <td>{% if e.has_detail %}<a class="btn btn-light btn-sm" href="{{ url_for('result_page', eid=e.id) }}">View</a>{% endif %}</td></tr>
+    {% else %}<tr><td colspan="7">Nothing here yet. Run a check and it will appear in this list.</td></tr>{% endfor %}
+    </tbody></table></div>
+    {% if pages > 1 %}<div class="pager">
+      {% if page > 1 %}<a class="btn btn-light btn-sm" href="{{ url_for('history', kind=kind, page=page-1) }}">Previous</a>{% endif %}
+      <span>Page {{ page }} of {{ pages }} · {{ total }} items</span>
+      {% if page < pages %}<a class="btn btn-light btn-sm" href="{{ url_for('history', kind=kind, page=page+1) }}">Next</a>{% endif %}
+    </div>{% endif %}
+  </div>
+</section>
+{% endblock %}

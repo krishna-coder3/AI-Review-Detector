@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Fake Review Detector{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="badge"><span class="dot"></span> REVIEW INTELLIGENCE</div>
+  <h1>Fake Review <span class="gradient-text">Detector</span></h1>
+  <p class="lead">Paste a product's reviews and instantly see which ones look genuine, suspicious, or copy-pasted, before you buy.</p>
+
+  <form class="panel analyzer" method="POST" action="{{ url_for('detect') }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <label for="product_url">Product link <span class="opt">(optional)</span></label>
+    <input id="product_url" class="field" type="url" name="product_url" placeholder="https://www.amazon.in/..." value="{{ product_url }}">
+    <label for="reviews">Reviews <span class="opt">(one review per line)</span></label>
+    <textarea id="reviews" class="field" name="reviews" rows="6" placeholder="Paste customer reviews here...">{{ request.form.get('reviews', '') }}</textarea>
+    <button class="btn btn-primary btn-block" type="submit"><i class="fa-solid fa-wand-magic-sparkles"></i> Analyze reviews</button>
+  </form>
+
+  {% if result %}
+  {% include "_review_result.html" %}
+  {% endif %}
+</section>
+
+{% endblock %}

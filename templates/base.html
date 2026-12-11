@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}AI Review Detector{% endblock %} | AI Review Detector</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+{% set ep = request.endpoint %}
+{% set links = [('index','Home','fa-house'),('detect','Review Detector','fa-magnifying-glass'),
+  ('image_detector','Image Detector','fa-image'),('sentiment','Sentiment','fa-face-smile'),
+  ('explain','Explainable AI','fa-lightbulb'),('about','About','fa-circle-info'),('help_page','Help','fa-circle-question')] %}
+{% if session.user_id %}{% set links = links + [('analytics','Analytics','fa-chart-line'),('history','History','fa-clock-rotate-left')] %}{% endif %}
+<nav class="navbar">
+  <a href="{{ url_for('index') }}" class="brand"><i class="fa-solid fa-shield-halved"></i> AI Review <span>Detector</span></a>
+  <div class="nav-links">
+    {% for endpoint, label, icon in links %}
+      <a href="{{ url_for(endpoint) }}" class="{{ 'active' if ep == endpoint }}"><i class="fa-solid {{ icon }}"></i> {{ label }}</a>
+    {% endfor %}
+    {% if is_admin %}<a href="{{ url_for('admin_dashboard') }}" class="{{ 'active' if ep and ep.startswith('admin') }}"><i class="fa-solid fa-user-shield"></i> Admin</a>{% endif %}
+  </div>
+  <div class="nav-right">
+    {% if session.user_id %}
+      <span class="user-chip"><i class="fa-regular fa-user"></i> {{ session.email }}</span>
+      <a href="{{ url_for('logout') }}" class="btn btn-light btn-sm">Logout</a>
+    {% else %}
+      <a href="{{ url_for('login') }}" class="btn btn-light btn-sm">Login</a>
+      <a href="{{ url_for('signup') }}" class="btn btn-accent btn-sm">Sign up</a>
+    {% endif %}
+    <div class="menu-container">
+      <button class="menu-icon" id="menuBtn" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="menu" id="menu">
+        {% for endpoint, label, icon in links %}<a href="{{ url_for(endpoint) }}"><i class="fa-solid {{ icon }}"></i> {{ label }}</a>{% endfor %}
+        {% if is_admin %}<a href="{{ url_for('admin_dashboard') }}"><i class="fa-solid fa-user-shield"></i> Admin</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</nav>
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}<div class="flash-wrap">{% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}</div>{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>© AI Review Detector · Automated signals to support, not replace, human judgement.</footer>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

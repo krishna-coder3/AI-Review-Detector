@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Explainable AI{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="badge"><span class="dot"></span> EXPLAINABLE AI</div>
+  <h1>Explainable <span class="gradient-text">AI</span></h1>
+  <p class="lead">Why did the model decide this? See the exact words that pushed a review toward fake or genuine.</p>
+  <form class="panel analyzer" method="POST">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <label for="text">Review to explain</label>
+    <textarea id="text" class="field" name="text" rows="5" maxlength="3000" placeholder="Paste one review..." required>{{ text }}</textarea>
+    <button class="btn btn-primary btn-block" type="submit"><i class="fa-solid fa-lightbulb"></i> Explain prediction</button>
+  </form>
+  {% if result %}
+  <div class="result">
+    <div class="panel result-top">
+      <div class="score-ring" style="--score: {{ result.score }}"><div class="score-inner">
+        <div class="score-number" data-target="{{ result.score }}">0</div><div class="score-label">GENUINE</div></div></div>
+      <div class="result-meta"><span class="status {{ result.level }}"><i class="fa-solid {{ result.icon }}"></i> {{ result.verdict }}</span>
+        <p class="summary">Probability the review is genuine, according to the model.</p></div>
+    </div>
+    {% if exp and exp.rows %}
+    <div class="panel pad"><h3>Highlighted review</h3>
+      <p class="highlight">{% for s in exp.segments %}{% if s.cls %}<mark class="{{ s.cls }}" title="{{ s.tip }}">{{ s.t }}</mark>{% else %}{{ s.t }}{% endif %}{% endfor %}</p>
+      <p class="summary"><mark class="fake">red</mark> = pushes toward fake · <mark class="real">green</mark> = pushes toward genuine</p></div>
+    <div class="panel pad"><h3>Top contributing words</h3><div class="bars">
+      {% for r in exp.rows %}<div class="bar-row"><span>{{ r.word }}</span><div class="bar"><i class="{{ 'bad' if r.dir == 'fake' else 'ok' }}" style="width:{{ r.pct }}%"></i></div><b>{{ '%+.2f'|format(r.value) }}</b></div>{% endfor %}
+    </div><p class="summary">Contribution = model weight × TF-IDF value. Exact for this linear model, not an approximation.</p></div>
+    {% else %}<div class="panel pad"><p class="summary">None of the words in this text are known to the model, so there is nothing to explain. Try a longer review.</p></div>{% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

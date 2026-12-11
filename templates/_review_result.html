@@ -1,0 +1,30 @@
+  <div class="result" id="result">
+    <div class="panel result-top">
+      <div class="score-ring" style="--score: {{ result.score }}">
+        <div class="score-inner">
+          <div class="score-number" data-target="{{ result.score }}">0</div>
+          <div class="score-label">TRUST SCORE</div>
+        </div>
+      </div>
+      <div class="result-meta">
+        <span class="status {{ result.level }}"><i class="fa-solid {{ result.icon }}"></i> {{ result.verdict }}</span>
+        <p class="summary">{{ result.flagged }} of {{ result.total }} reviews were flagged as suspicious.</p>
+        <p class="summary source-note">
+          {% if result.source == 'amazon' %}<i class="fa-brands fa-amazon"></i> Reviews fetched live from the product page.
+          {% elif result.source == 'pasted' %}<i class="fa-solid fa-paste"></i> Analysis based on the reviews you pasted.
+          {% else %}<i class="fa-solid fa-flask"></i> Demo mode: sample reviews, not from this product.{% endif %}
+        </p>
+        {% if result.product_url %}<a class="btn btn-ghost" href="{{ result.product_url }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> View product</a>{% endif %}
+      </div>
+    </div>
+    <div class="cards-list">
+      {% for r in result["items"] %}
+      <article class="card {{ 'ok' if r.score >= 70 else 'warn' if r.score >= 45 else 'bad' }}">
+        <header><strong>Review {{ loop.index }}</strong><span><span class="pill s-{{ r.sentiment }}">{{ r.sentiment }}</span> <span class="pill">{{ r.score }}/100</span></span></header>
+        <p>{{ r.text }}</p>
+        {% if r.flags %}<ul>{% for f in r.flags %}<li><i class="fa-solid fa-flag"></i> {{ f }}</li>{% endfor %}</ul>
+        {% else %}<ul><li class="good"><i class="fa-solid fa-check"></i> No red flags detected</li></ul>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
