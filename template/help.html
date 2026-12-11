@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Help{% endblock %}
+{% block content %}
+<section class="page">
+  <h1 class="gradient-text">Help &amp; FAQ</h1>
+  <div class="faq">
+    <details open class="panel"><summary>How do I use the Fake Review Detector?</summary><p>Log in, open <a href="{{ url_for('detect') }}">Review Detector</a>, paste reviews (one per line) and press Analyze. You can also add an Amazon product link; if reviews can be fetched they are used when nothing is pasted.</p></details>
+    <details class="panel"><summary>What does the trust score mean?</summary><p>It is the average probability, across the analyzed reviews, that a review is genuine. 70+ looks genuine, 45-69 needs caution, below 45 is high risk. Each review also has its own score.</p></details>
+    <details class="panel"><summary>How does the Image Detector work?</summary><p>It looks for AI-tool metadata, editing-software tags, inconsistent JPEG compression (Error Level Analysis) and whether a near-identical image was analyzed before. These are warning signs, not proof. Social media often strips metadata.</p></details>
+    <details class="panel"><summary>What is Explainable AI here?</summary><p>For each prediction we show the words that increased or decreased the fake probability, with their exact weights. Use it to check whether the model is reasoning sensibly.</p></details>
+    <details class="panel"><summary>How is sentiment decided?</summary><p>Words are scored with a sentiment lexicon, adjusting for negations (“not good”) and boosters (“very good”). A compound score at or above +0.05 is positive, at or below −0.05 is negative, otherwise neutral.</p></details>
+    <details class="panel"><summary>My product link returns no reviews.</summary><p>Some sites block automated access or the review service may be unavailable. Paste a few reviews directly instead.</p></details>
+    <details class="panel"><summary>Are my reviews and images stored?</summary><p>Review text is analyzed on request. We keep a short activity log (tool, first characters of the input, result) for moderation, and a perceptual hash of uploaded images to spot reuse. Image files themselves are not saved.</p></details>
+  </div>
+</section>
+{% endblock %}

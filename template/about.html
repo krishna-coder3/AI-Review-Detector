@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<section class="page">
+  <h1 class="gradient-text">About this project</h1>
+  <div class="panel pad prose">
+    <p>AI Review Detector helps shoppers and platform moderators judge whether online reviews and product photos can be trusted. It combines a machine-learning text classifier, image forensics, sentiment analysis and explanations in one web app.</p>
+    <h3>How it works</h3>
+    <ul>
+      <li><b>Fake Review Detector:</b> TF-IDF features and a Logistic Regression classifier give each review a genuine-probability; the trust score is the average.</li>
+      <li><b>Image Detector:</b> checks metadata, Error Level Analysis, AI-tool markers and near-duplicate reuse using perceptual hashing.</li>
+      <li><b>Sentiment:</b> positive, negative or neutral using {{ sentiment_engine }}.</li>
+      <li><b>Explainable AI:</b> per-word contributions from the linear model, shown as highlights and bars.</li>
+      <li><b>Admin panel:</b> user management and an activity log for moderators.</li>
+    </ul>
+    <h3>Model performance</h3>
+    {% if metrics.test_accuracy %}<p>Held-out test accuracy: <b>{{ '%.1f'|format(metrics.test_accuracy * 100) }}%</b>{% if metrics.cv_f1_macro_mean %} · 5-fold CV macro-F1: <b>{{ metrics.cv_f1_macro_mean }}</b>{% endif %} on {{ metrics.samples }} labelled reviews.</p>
+    {% else %}<p>No evaluation report found. Train the model with <code>train_model.py</code> on a labelled dataset to see real metrics here.</p>{% endif %}
+    <h3>Limitations</h3>
+    <ul>
+      <li>Results are probabilities, not proof. Always apply human judgement.</li>
+      <li>The text model only knows the style of its training data and may miss newer fake-review patterns.</li>
+      <li>The image checks are forensic heuristics, not a deep-learning detector; clean results do not prove authenticity.</li>
+    </ul>
+    <h3>Tech stack</h3>
+    <p>Python · Flask · SQLite · scikit-learn · Pillow · HTML/CSS/JavaScript</p>
+  </div>
+</section>
+{% endblock %}

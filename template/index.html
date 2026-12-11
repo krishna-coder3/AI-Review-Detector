@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero-split">
+  <div class="hero-text">
+    <h1>Detect <span class="gradient-text">Fake Reviews</span> &amp; Images with AI</h1>
+    <p class="lead">Protect shoppers and e-commerce platforms from fraudulent reviews and manipulated product photos, with explanations you can actually read.</p>
+    <div class="cta">
+      <a href="{{ url_for('detect') }}" class="btn btn-primary"><i class="fa-solid fa-brain"></i> Try Detection</a>
+      <a href="{{ url_for('image_detector') }}" class="btn btn-link"><i class="fa-solid fa-image"></i> Check an Image</a>
+    </div>
+    <div class="stats">
+      <div><b class="c1">{{ stats.accuracy }}</b><span>Test accuracy</span></div>
+      <div><b class="c2">{{ stats.tools }}</b><span>AI tools</span></div>
+      <div><b class="c3">{{ stats.analyses }}</b><span>Analyses run</span></div>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="ring r1"></div><div class="ring r2"></div>
+    <div class="art-circle"><i class="fa-solid fa-user-shield"></i></div>
+    <div class="float-card"><small>Fake reviews</small><span>★★★★★</span></div>
+    <div class="float-card f2"><i class="fa-solid fa-circle-check"></i> Verified</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-title"><h2 class="gradient-text">Everything in one platform</h2><p>Four tools that work together.</p></div>
+  <div class="grid-4">
+    <a class="feature" href="{{ url_for('detect') }}"><div class="f-icon"><i class="fa-solid fa-magnifying-glass"></i></div><h3>Fake Review Detector</h3><p>ML model scores every review from a link or pasted text.</p></a>
+    <a class="feature" href="{{ url_for('image_detector') }}"><div class="f-icon"><i class="fa-solid fa-image"></i></div><h3>Image Detector</h3><p>Forensic checks for edited, AI-tagged or reused product photos.</p></a>
+    <a class="feature" href="{{ url_for('sentiment') }}"><div class="f-icon"><i class="fa-solid fa-face-smile"></i></div><h3>Sentiment Analysis</h3><p>Positive, negative or neutral, with the words that decided it.</p></a>
+    <a class="feature" href="{{ url_for('explain') }}"><div class="f-icon"><i class="fa-solid fa-lightbulb"></i></div><h3>Explainable AI</h3><p>See exactly which words pushed a review toward fake or genuine.</p></a>
+  </div>
+</section>
+{% endblock %}
