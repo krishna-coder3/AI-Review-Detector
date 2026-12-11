@@ -1,9 +1,0 @@
-<div class="charts">
-  <div class="panel"><h3>Activity by tool</h3><div class="chart-box"><canvas id="chKinds"></canvas></div></div>
-  <div class="panel"><h3>Activity, last 14 days</h3><div class="chart-box"><canvas id="chDays"></canvas></div></div>
-  <div class="panel"><h3>Review trust score (latest 20)</h3><div class="chart-box"><canvas id="chTrust"></canvas></div></div>
-  <div class="panel"><h3>Sentiment checks</h3><div class="chart-box"><canvas id="chSent"></canvas></div></div>
-</div>
-<script type="application/json" id="chart-data">{{ charts|tojson }}</script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
